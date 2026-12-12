@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusorDrop Clone</title>
+    <!-- Этот скрипт обязателен, он связывает страницу с Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #1a1a2e; /* Темный фон как на скрине */
+            color: white;
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .case-card {
+            background: linear-gradient(145deg, #2a2a4a, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #444;
+        }
+        .free-case {
+            background: linear-gradient(145deg, #1f4a2a, #2a6e3a); /* Зеленый градиент */
+            border: 2px solid #4CAF50;
+        }
+        .open-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .open-btn:active {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>MUSOR DROP</h1>
+
+    <!-- Карточка с бесплатным кейсом -->
+    <div class="case-card free-case">
+        <h2>🎁 Фри Кейс</h2>
+        <p>Каждый день бесплатно, до ⭐ 200</p>
+        <button class="open-btn" onclick="openFreeCase()">Открыть бесплатно</button>
+    </div>
+
+    <script>
+        // Инициализация Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть приложение на весь экран
+
+        // Функция, которая сработает при нажатии на кнопку
+        function openFreeCase() {
+            // Здесь вы можете добавить логику: например, отправить данные на сервер
+            // или показать анимацию. Пока просто выведем сообщение.
+            tg.showAlert("Вы открыли бесплатный кейс! (Это тестовое сообщение)");
+
+            // Если хотите отправить данные боту, используйте:
+            // tg.sendData(JSON.stringify({ action: "open_free_case" }));
+        }
+    </script>
+</body>
+</html>
