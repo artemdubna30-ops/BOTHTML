@@ -80,6 +80,26 @@
         .screen.active { display: flex; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* --- ГЛАВНОЕ МЕНЮ (Карточки игр) --- */
+        .game-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+        .game-card-big { 
+            background: linear-gradient(135deg, var(--card-bg), rgba(42, 42, 61, 0.6)); 
+            border-radius: 20px; padding: 20px; position: relative; 
+            border: 1px solid var(--card-border); display: flex; 
+            flex-direction: column; justify-content: center; cursor: pointer; 
+            min-height: 100px; overflow: hidden;
+        }
+        .game-card-big h3 { font-size: 22px; font-weight: 800; margin-bottom: 5px; z-index: 2; }
+        .game-card-big p { font-size: 13px; color: var(--text-muted); z-index: 2; width: 70%; }
+        
+        .decor-icon { 
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%); 
+            width: 50px; height: 50px; object-fit: contain; 
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+        }
+        .decor-icon.rocket { filter: drop-shadow(0 0 10px rgba(255, 100, 0, 0.5)) invert(1) sepia(1) saturate(5) hue-rotate(-20deg); }
+        .decor-icon.bomb { filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5)) invert(1) sepia(1) saturate(5) hue-rotate(-40deg); }
+
         /* --- АПГРЕЙД --- */
         .upgrade-wrapper { background: var(--card-bg); border-radius: 24px; padding: 20px; margin-top: 15px; border: 1px solid var(--card-border); position: relative; }
         .upgrade-top-section { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
@@ -104,7 +124,7 @@
         .upgrade-center-icon img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
 
         .upgrade-bet-section { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; }
-        .upgrade-bet-box { flex: 1; background: var(--card-bg); border-radius: 16px; padding: 12px; border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 80px; }
+        .upgrade-bet-box { flex: 1; background: var(--card-bg); border-radius: 16px; padding: 12px; border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 80px; cursor: pointer; }
         .upgrade-bet-label { font-size: 11px; color: var(--text-muted); position: absolute; top: 8px; left: 12px; }
         .upgrade-bet-content { display: flex; align-items: center; gap: 8px; margin-top: 15px; }
         .upgrade-bet-content img { width: 36px; height: 36px; object-fit: contain; }
@@ -132,14 +152,12 @@
         .inv-price { background: rgba(0,0,0,0.5); border-radius: 8px; padding: 4px 0; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; flex-shrink: 0; width: 100%; }
         .inv-price span { color: var(--accent-yellow); }
         .inv-empty { grid-column: span 3; font-size: 13px; color: var(--text-muted); padding: 20px 0; text-align: center; }
+        
+        .inv-card.stars-slot { background: rgba(255, 193, 7, 0.1); border-color: rgba(255, 193, 7, 0.3); }
+        .inv-card.stars-slot img { filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.5)); }
+        .inv-card.stars-slot .inv-price { background: rgba(255, 193, 7, 0.2); color: white; }
 
-        /* --- ПРОФИЛЬ / ИГРЫ --- */
-        .game-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
-        .game-card-big { background: linear-gradient(135deg, var(--card-bg), rgba(42, 42, 61, 0.6)); border-radius: 20px; padding: 20px; position: relative; border: 1px solid var(--card-border); display: flex; flex-direction: column; justify-content: center; cursor: pointer; min-height: 100px; }
-        .game-card-big h3 { font-size: 22px; font-weight: 800; margin-bottom: 5px; z-index: 2; }
-        .game-card-big p { font-size: 13px; color: var(--text-muted); z-index: 2; width: 70%; }
-        .decor-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 50px; opacity: 0.8; }
-
+        /* --- ПРОФИЛЬ --- */
         .profile-card { background: var(--card-bg); border-radius: 24px; padding: 25px 20px; margin: 20px 0; text-align: center; border: 1px solid var(--card-border); }
         .avatar-big { width: 90px; height: 90px; background: #2a2a3d; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 2px solid var(--accent-purple); overflow: hidden; }
         .avatar-big img { width: 100%; height: 100%; object-fit: cover; }
@@ -150,11 +168,10 @@
         
         .btn-deposit { width: 100%; background: var(--accent-purple); color: white; border: none; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
         .btn-withdraw { width: 100%; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--card-border); padding: 16px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; }
-        
+        .btn-test { width: 100%; background: transparent; color: var(--accent-green); border: 1px dashed var(--accent-green); padding: 16px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; }
         .btn-admin-panel { width: 100%; background: transparent; color: #ff3d00; border: 1px dashed #ff3d00; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; display: none; }
         .btn-admin-panel.active { display: block; }
 
-        /* Мои подарки в профиле */
         .profile-gifts-title { font-size: 18px; font-weight: 800; margin: 20px 0 10px 0; text-align: left; }
         .profile-gifts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
         .gift-item-card {
@@ -171,15 +188,61 @@
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); backdrop-filter: blur(20px); display: flex; justify-content: space-around; padding: 10px 0 25px; border-top: 1px solid var(--card-border); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-muted); font-size: 11px; cursor: pointer; width: 65px; transition: 0.3s; }
         .nav-item.active { color: white; }
-        .nav-icon { width: 45px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 16px; font-size: 20px; transition: all 0.3s; }
+        
+        .nav-icon { 
+            width: 45px; height: 32px; display: flex; align-items: center; justify-content: center; 
+            border-radius: 16px; transition: all 0.3s; 
+        }
+        .nav-icon img { width: 20px; height: 20px; object-fit: contain; filter: brightness(0) invert(0.5); transition: 0.3s; }
+        
         .nav-item.active .nav-icon { background: var(--accent-purple); box-shadow: 0 0 15px var(--accent-purple-glow); transform: translateY(-3px); }
+        .nav-item.active .nav-icon img { filter: brightness(0) invert(1); } 
 
-        /* --- МОДАЛКИ ИГР --- */
+        /* --- МОДАЛКИ --- */
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 200; display: none; flex-direction: column; justify-content: flex-end; }
         .modal-overlay.active { display: flex; }
         .modal-content { background: var(--bg-color); border-radius: 24px 24px 0 0; padding: 25px 20px; height: 90vh; display: flex; flex-direction: column; position: relative; }
         .close-modal { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.1); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
         .modal-title { font-size: 24px; font-weight: 800; margin-bottom: 25px; text-align: center; }
+
+        /* --- МОДАЛКА СТАВКИ ЗВЕЗДАМИ --- */
+        .stars-bet-modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+            z-index: 400; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+        }
+        .stars-bet-modal.active { display: flex; animation: fadeIn 0.2s ease; }
+        
+        .stars-card {
+            background: #1c1c28; border-radius: 24px; padding: 20px;
+            width: 100%; max-width: 340px; border: 1px solid var(--card-border);
+        }
+        .stars-card-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; }
+        
+        .stars-input-row {
+            display: flex; align-items: center; gap: 15px; margin-bottom: 10px;
+        }
+        .stars-input-row input {
+            flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border);
+            padding: 12px 15px; border-radius: 12px; color: white; font-size: 16px; font-weight: 700;
+            outline: none;
+        }
+        .stars-input-row input::placeholder { color: var(--text-muted); }
+
+        .stars-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 15px; }
+        
+        .stars-quick-btns { display: flex; gap: 8px; margin-bottom: 20px; }
+        .stars-quick-btn {
+            flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
+            color: white; padding: 10px 0; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+        
+        .stars-modal-actions { display: flex; gap: 10px; align-items: center; }
+        .stars-text { font-size: 12px; color: var(--text-muted); flex: 1; line-height: 1.3; }
+        .stars-done-btn {
+            background: var(--accent-purple); color: white; border: none;
+            padding: 14px 20px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer;
+        }
 
         /* --- РЕЗУЛЬТАТ АПГРЕЙДА --- */
         .result-modal-overlay {
@@ -250,18 +313,28 @@
         </div>
     </div>
 
-    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+    <!-- ЭКРАН 1: ГЛАВНАЯ (Игры) -->
     <div id="screen-menu" class="screen active">
         <div class="game-list">
-            <div class="game-card-big" onclick="switchTab('upgrade', document.querySelector('.nav-item[data-tab=upgrade]'))">
+            <!-- Апгрейд -->
+            <div class="game-card-big" onclick="switchTab('upgrade', document.querySelector('.nav-item[data-tab=menu]'))">
                 <h3>Апгрейд</h3>
                 <p>Обменяй подарок на более ценный</p>
-                <div class="decor-icon">🚀</div>
+                <img class="decor-icon rocket" src="https://cdn.iconscout.com/icon/free/png-512/free-rocket-launch-icon-svg-download-png-3014373.png?f=webp&w=256" alt="upgrade">
             </div>
-            <div class="game-card-big" onclick="switchTab('games', document.querySelector('.nav-item[data-tab=games]'))">
-                <h3>Игры</h3>
-                <p>Сапер и Рулетка на звезды</p>
-                <div class="decor-icon">🎮</div>
+            
+            <!-- Сапер -->
+            <div class="game-card-big" onclick="openGame('mines')">
+                <h3>Сапер</h3>
+                <p>Открывай клетки и забирай звёзды</p>
+                <img class="decor-icon bomb" src="https://cdn.iconscout.com/icon/free/png-512/free-bomb-icon-svg-download-png-44532.png?f=webp&w=256" alt="mines">
+            </div>
+            
+            <!-- Рулетка -->
+            <div class="game-card-big" onclick="openGame('roulette')">
+                <h3>Рулетка</h3>
+                <p>Красное, Черное или Зеро</p>
+                <img class="decor-icon" style="filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));" src="https://www.svgrepo.com/show/41700/casino-roulette.svg" alt="roulette">
             </div>
         </div>
     </div>
@@ -286,7 +359,7 @@
                     </div>
 
                     <div class="upgrade-center-icon" id="upgrade-center-icon">
-                        <!-- Сюда ставится гифка -->
+                        <img src="https://www.emojiall.com/images/240/telegram/2b50.gif" alt="star">
                     </div>
                 </div>
 
@@ -297,10 +370,10 @@
             </div>
 
             <div class="upgrade-bet-section">
-                <div class="upgrade-bet-box">
+                <div class="upgrade-bet-box" onclick="openStarsModal()">
                     <div class="upgrade-bet-label">Ставка</div>
                     <div class="upgrade-bet-content">
-                        <img id="bet-icon-img" src="" alt="bet">
+                        <img id="bet-icon-img" src="https://www.emojiall.com/images/240/telegram/2b50.gif" alt="bet">
                         <div class="info">
                             <span class="name" id="bet-name">Выбрать</span>
                             <span class="value" id="bet-value">⭐ 0</span>
@@ -311,7 +384,7 @@
                 <div class="upgrade-bet-box">
                     <div class="upgrade-bet-label">Получу</div>
                     <div class="upgrade-bet-content">
-                        <img id="target-icon-img" src="" alt="target">
+                        <img id="target-icon-img" src="https://www.emojiall.com/images/60/telegram/1f49d.gif" alt="target">
                         <div class="info">
                             <span class="name" id="target-name">Выбрать</span>
                             <span class="value" id="target-value">⭐ 0</span>
@@ -335,24 +408,7 @@
         </div>
     </div>
 
-    <!-- ЭКРАН 3: ИГРЫ -->
-    <div id="screen-games" class="screen">
-        <h2 style="margin-bottom: 15px; font-weight:900; margin-top:15px; font-size:24px;">Игры</h2>
-        <div class="game-list">
-            <div class="game-card-big" onclick="openGame('mines')">
-                <h3>Сапер</h3>
-                <p>Открывай клетки и забирай звёзды</p>
-                <div class="decor-icon">💣</div>
-            </div>
-            <div class="game-card-big" onclick="openGame('roulette')">
-                <h3>Рулетка</h3>
-                <p>Красное, Черное или Зеро</p>
-                <div class="decor-icon">🎡</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ЭКРАН 4: ПРОФИЛЬ -->
+    <!-- ЭКРАН 3: ПРОФИЛЬ -->
     <div id="screen-profile" class="screen">
         <div class="profile-card">
             <div class="avatar-big" id="user-avatar">
@@ -365,6 +421,7 @@
             <div class="profile-actions">
                 <button class="btn-deposit" onclick="tg.showAlert('Пополнение в разработке')">Пополнить</button>
                 <button class="btn-withdraw" onclick="withdrawStars()">Вывести</button>
+                <button class="btn-test" onclick="giveTestGifts()">🎁 Получить тестовый подарок</button>
                 <button class="btn-admin-panel" id="admin-btn" onclick="openAdminPanel()">⚙️ Админ-панель</button>
             </div>
         </div>
@@ -376,18 +433,49 @@
         </div>
     </div>
 
+    <!-- НИЖНЕЕ МЕНЮ -->
     <div class="bottom-nav">
         <div class="nav-item active" data-tab="menu" onclick="switchTab('menu', this)">
-            <div class="nav-icon">🏠</div><span>Главная</span>
-        </div>
-        <div class="nav-item" data-tab="upgrade" onclick="switchTab('upgrade', this)">
-            <div class="nav-icon">🚀</div><span>Апгрейд</span>
-        </div>
-        <div class="nav-item" data-tab="games" onclick="switchTab('games', this)">
-            <div class="nav-icon">🎮</div><span>Игры</span>
+            <div class="nav-icon"><img src="https://cdn.iconscout.com/icon/free/png-512/free-house-icon-svg-download-png-1214327.png?f=webp&w=256" alt="home"></div>
+            <span>Главная</span>
         </div>
         <div class="nav-item" data-tab="profile" onclick="switchTab('profile', this)">
-            <div class="nav-icon">👤</div><span>Профиль</span>
+            <div class="nav-icon"><img src="https://cdn.iconscout.com/icon/free/png-512/free-profile-icon-svg-download-png-4671400.png?f=webp&w=256" alt="profile"></div>
+            <span>Профиль</span>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА СТАВКИ ЗВЕЗДАМИ -->
+    <div class="stars-bet-modal" id="stars-modal">
+        <div class="stars-card">
+            <div class="stars-card-title">Ставка</div>
+            
+            <div class="stars-input-row">
+                <div style="display:flex; align-items:center; gap:8px; font-weight:700;">
+                    <img src="https://www.emojiall.com/images/240/telegram/2b50.gif" style="width:24px;height:24px;"> Ставка звездами
+                </div>
+                <input type="number" id="stars-input" placeholder="0" min="15">
+            </div>
+            
+            <div class="stars-hint">На балансе <span id="modal-balance-text">0</span> ⭐ · можно без подарков</div>
+            
+            <div class="stars-quick-btns">
+                <button class="stars-quick-btn" onclick="addStars(100)">+100</button>
+                <button class="stars-quick-btn" onclick="addStars(500)">+500</button>
+                <button class="stars-quick-btn" onclick="addStars(1000)">+1000</button>
+                <button class="stars-quick-btn" onclick="setAllStars()">Всё</button>
+                <button class="stars-quick-btn" onclick="clearStars()">Сброс</button>
+            </div>
+
+            <div style="font-weight:700; margin-bottom:10px;">Мои предметы · <span id="inv-count">0</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">
+                В инвентаре пусто, можно поставить звезды
+            </div>
+
+            <div class="stars-modal-actions">
+                <div class="stars-text">Отметьте до 6 подарков и/или добавьте звёзды</div>
+                <button class="stars-done-btn" onclick="confirmStarsBet()">Готово</button>
+            </div>
         </div>
     </div>
 
@@ -497,7 +585,6 @@
                     document.getElementById('user-avatar').innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
                 }
 
-                // Проверка на админа
                 if (user.id == ADMIN_ID) {
                     document.getElementById('admin-btn').classList.add('active');
                 }
@@ -510,6 +597,7 @@
         function updateUI() {
             document.getElementById('user-balance').textContent = balance;
             document.getElementById('profile-balance').textContent = balance;
+            document.getElementById('modal-balance-text').textContent = balance;
         }
         function changeBalance(amount) {
             if (amount < 0 && balance < Math.abs(amount)) return false;
@@ -521,19 +609,32 @@
         function switchTab(tabId, navElement) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + tabId).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            if(navElement) navElement.classList.add('active');
+            
+            if(tabId === 'profile' || tabId === 'menu') {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                if(navElement) navElement.classList.add('active');
+            }
         }
 
-        // --- БАЗА ПОДАРКОВ ---
+        // --- БАЗА ПОДАРКОВ (ДОБАВЛЕНЫ НОВЫЕ) ---
         const GIFT_TYPES = [
             { id: 'heart', name: 'Сердце', value: 15, img: 'https://www.emojiall.com/images/60/telegram/1f49d.gif' },
             { id: 'cake', name: 'Торт', value: 25, img: 'https://www.emojiall.com/images/60/telegram/1f382.gif' },
             { id: 'bouquet', name: 'Букет', value: 50, img: 'https://www.emojiall.com/images/60/telegram/1f490.gif' },
             { id: 'rocket', name: 'Ракета', value: 75, img: 'https://www.emojiall.com/images/60/telegram/1f680.gif' },
+            
+            // НОВЫЕ ПОДАРКИ
+            { id: 'freshsocks', name: 'Fresh Socks', value: 100, img: 'https://tiger-stars.com/img/collections/freshsocks-256.webp' },
+            { id: 'icecream', name: 'Мороженое', value: 100, img: 'https://tiger-stars.com/img/collections/icecream-256.webp' },
             { id: 'diamond', name: 'Алмаз', value: 100, img: 'https://www.emojiall.com/images/60/telegram/1f48e.gif' },
             { id: 'trophy', name: 'Кубок', value: 100, img: 'https://www.emojiall.com/images/240/telegram/1f3c6.gif' },
-            { id: 'champagne', name: 'Шампанское', value: 200, img: 'https://www.emojiall.com/images/60/telegram/1f37e.gif' }
+            
+            { id: 'snoopcigar', name: 'Snoop Cigar', value: 200, img: 'https://tiger-stars.com/img/collections/snoopcigar-256.webp' },
+            { id: 'champagne', name: 'Шампанское', value: 200, img: 'https://www.emojiall.com/images/60/telegram/1f37e.gif' },
+            
+            { id: 'lunarsnake', name: 'Lunar Snake', value: 250, img: 'https://tiger-stars.com/img/collections/lunarsnake-256.webp' },
+            
+            { id: 'astralshard', name: 'Astral Shard', value: 500, img: 'https://tiger-stars.com/img/collections/astralshard-256.webp' }
         ];
 
         let myInventory = JSON.parse(localStorage.getItem('m_inventory')) || [];
@@ -542,17 +643,24 @@
             localStorage.setItem('m_inventory', JSON.stringify(myInventory));
             renderInventory();
             renderProfileGifts(); 
+            document.getElementById('inv-count').textContent = myInventory.length;
         }
 
         function renderInventory() {
             const container = document.getElementById('inventory');
             container.innerHTML = '';
             
-            if(myInventory.length === 0) {
-                container.innerHTML = '<div class="inv-empty">Инвентарь пуст.</div>';
-                return;
-            }
+            // 1. Добавляем слот для ставки звездами (всегда первый)
+            const starsSlot = document.createElement('div');
+            starsSlot.className = 'inv-card stars-slot';
+            starsSlot.innerHTML = `
+                <img src="https://www.emojiall.com/images/240/telegram/2b50.gif" alt="stars">
+                <div class="inv-price">⭐ <span>Звезды</span></div>
+            `;
+            starsSlot.onclick = () => openStarsModal();
+            container.appendChild(starsSlot);
 
+            // 2. Добавляем подарки
             myInventory.forEach((item, index) => {
                 const el = document.createElement('div');
                 el.className = 'inv-card';
@@ -594,12 +702,74 @@
             tg.showAlert(`✅ Вы продали ${item.name} за ⭐${item.value}!`);
         }
 
+        function giveTestGifts() {
+            const randomGift = GIFT_TYPES[Math.floor(Math.random() * GIFT_TYPES.length)];
+            myInventory.push({ ...randomGift, invId: Date.now() + Math.random() });
+            saveInventory();
+            tg.showAlert(`🎁 Вам выдан тестовый подарок: ${randomGift.name}!`);
+        }
+
+        // --- МОДАЛКА СТАВКИ ЗВЕЗДАМИ ---
+        function openStarsModal() {
+            document.getElementById('stars-input').value = '';
+            updateUI();
+            document.getElementById('stars-modal').classList.add('active');
+        }
+
+        function closeStarsModal() {
+            document.getElementById('stars-modal').classList.remove('active');
+        }
+
+        function addStars(amount) {
+            const input = document.getElementById('stars-input');
+            let current = parseInt(input.value) || 0;
+            input.value = current + amount;
+        }
+
+        function setAllStars() {
+            document.getElementById('stars-input').value = balance;
+        }
+
+        function clearStars() {
+            document.getElementById('stars-input').value = '';
+        }
+
+        function confirmStarsBet() {
+            const input = document.getElementById('stars-input');
+            const num = parseInt(input.value);
+            
+            if (isNaN(num) || num < 15) {
+                tg.showAlert('Минимальная ставка — 15 звезд');
+                return;
+            }
+            if (balance < num) {
+                tg.showAlert('Недостаточно звезд на балансе!');
+                return;
+            }
+
+            selectedSourceItem = { id: 'stars_bet', name: 'Звезды', value: num, img: 'https://www.emojiall.com/images/240/telegram/2b50.gif' };
+            selectedSourceIndex = -1; 
+            
+            document.getElementById('bet-icon-img').src = selectedSourceItem.img;
+            document.getElementById('bet-name').textContent = selectedSourceItem.name;
+            document.getElementById('bet-value').textContent = `⭐ ${selectedSourceItem.value}`;
+            
+            document.querySelectorAll('.inv-card').forEach(i => i.classList.remove('selected'));
+            document.getElementById('upgrade-center-icon').innerHTML = `<img src="${selectedSourceItem.img}">`;
+
+            updateUpgradeState();
+            closeStarsModal();
+        }
+
         // --- АПГРЕЙД ---
         let selectedSourceItem = null;
         let selectedSourceIndex = -1;
         let currentTargetMult = 0;
         let isUpgrading = false;
         let lastWonItem = null; 
+        
+        // Флаг для защиты от двойных нажатий
+        let isActionTaken = false;
 
         function selectSourceItem(item, el, index) {
             if(isUpgrading) return;
@@ -708,15 +878,25 @@
 
                     lastWonItem = targetGift; 
                     
-                    // Удаляем старый предмет
-                    myInventory.splice(selectedSourceIndex, 1);
-                    saveInventory();
+                    // Если ставили подарок - удаляем его
+                    if (selectedSourceIndex !== -1) {
+                        myInventory.splice(selectedSourceIndex, 1);
+                        saveInventory();
+                    } else {
+                        // Если ставили звезды - списываем их
+                        changeBalance(-selectedSourceItem.value);
+                    }
 
                     showResultModal(true, targetGift);
                 } else {
-                    // Удаляем старый предмет
-                    myInventory.splice(selectedSourceIndex, 1);
-                    saveInventory();
+                    // Если ставили подарок - удаляем его
+                    if (selectedSourceIndex !== -1) {
+                        myInventory.splice(selectedSourceIndex, 1);
+                        saveInventory();
+                    } else {
+                        // Если ставили звезды - списываем их
+                        changeBalance(-selectedSourceItem.value);
+                    }
                     showResultModal(false, selectedSourceItem);
                 }
                 
@@ -749,29 +929,42 @@
                 btnSell.style.display = 'none';
             }
 
+            isActionTaken = false; // Сбрасываем флаг перед показом
             modal.classList.add('active');
         }
 
+        // --- ИСПРАВЛЕННЫЕ КНОПКИ РЕЗУЛЬТАТА С ЗАЩИТОЙ ---
         function sellResult() {
-            if (lastWonItem) {
-                changeBalance(lastWonItem.value);
-                tg.showAlert(`✅ Вы продали ${lastWonItem.name} за ⭐ ${lastWonItem.value}!`);
-                lastWonItem = null; // Обнуляем, чтобы не продать дважды
-            }
+            if (isActionTaken || !lastWonItem) return; // Защита от двойного клика
+            isActionTaken = true;
+
+            changeBalance(lastWonItem.value);
+            tg.showAlert(`✅ Вы продали ${lastWonItem.name} за ⭐ ${lastWonItem.value}!`);
+            
+            lastWonItem = null;
             closeResultModal();
         }
 
         function upgradeResult() {
-            if (lastWonItem) {
-                myInventory.push({ ...lastWonItem, invId: Date.now() });
-                saveInventory();
-                tg.showAlert(`🎁 ${lastWonItem.name} добавлен в инвентарь!`);
-                lastWonItem = null; // Обнуляем, чтобы не добавить дважды
-            }
+            if (isActionTaken || !lastWonItem) return; // Защита от двойного клика
+            isActionTaken = true;
+
+            myInventory.push({ ...lastWonItem, invId: Date.now() });
+            saveInventory();
+            tg.showAlert(`🎁 ${lastWonItem.name} добавлен в инвентарь!`);
+            
+            lastWonItem = null; 
             closeResultModal();
         }
 
         function closeResultModal() {
+            // Если игрок закрыл окно, но выиграл, подарок все равно добавляется (по ТЗ)
+            if (lastWonItem && !isActionTaken) {
+                myInventory.push({ ...lastWonItem, invId: Date.now() });
+                saveInventory();
+                lastWonItem = null;
+            }
+
             document.getElementById('result-modal').classList.remove('active');
             
             isUpgrading = false;
@@ -788,7 +981,7 @@
             document.querySelectorAll('.inv-card').forEach(i => i.classList.remove('selected'));
             document.querySelectorAll('.upgrade-mult-btn').forEach(b => b.classList.remove('active'));
             
-            document.getElementById('bet-icon-img').src = GIFT_TYPES[0].img;
+            document.getElementById('bet-icon-img').src = 'https://www.emojiall.com/images/240/telegram/2b50.gif';
             document.getElementById('bet-name').textContent = 'Выбрать';
             document.getElementById('bet-value').textContent = '⭐ 0';
             
@@ -796,7 +989,7 @@
             document.getElementById('target-name').textContent = 'Выбрать';
             document.getElementById('target-value').textContent = '⭐ 0';
             
-            document.getElementById('upgrade-center-icon').innerHTML = `<img src="${GIFT_TYPES[0].img}">`;
+            document.getElementById('upgrade-center-icon').innerHTML = `<img src="https://www.emojiall.com/images/240/telegram/2b50.gif" alt="star">`;
 
             updateUpgradeState();
         }
@@ -1007,10 +1200,6 @@
         renderProfileGifts();
         updateUI();
         initWheel();
-        
-        document.getElementById('bet-icon-img').src = GIFT_TYPES[0].img;
-        document.getElementById('target-icon-img').src = GIFT_TYPES[0].img;
-        document.getElementById('upgrade-center-icon').innerHTML = `<img src="${GIFT_TYPES[0].img}">`;
     </script>
 </body>
 </html>
