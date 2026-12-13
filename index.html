@@ -132,9 +132,13 @@
         .upgrade-bet-content .value { font-size: 12px; color: var(--accent-yellow); font-weight: 600; }
         .upgrade-arrow-right { color: var(--text-muted); font-size: 20px; }
 
-        .upgrade-mults { display: flex; gap: 8px; margin-bottom: 25px; }
-        .upgrade-mult-btn { flex: 1; background: var(--card-bg); border: 1px solid var(--card-border); color: white; padding: 12px 0; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
-        .upgrade-mult-btn.active { background: var(--accent-purple); border-color: var(--accent-purple); box-shadow: 0 0 15px var(--accent-purple-glow); }
+        .upgrade-target-selector { display: flex; gap: 10px; margin-bottom: 20px; }
+        .upgrade-target-btn {
+            flex: 1; background: var(--card-bg); border: 1px solid var(--card-border);
+            color: white; padding: 12px 0; border-radius: 12px; font-weight: 700;
+            font-size: 14px; cursor: pointer; text-align: center;
+        }
+        .upgrade-target-btn.active { background: var(--accent-purple); border-color: var(--accent-purple); box-shadow: 0 0 15px var(--accent-purple-glow); }
 
         .upgrade-action-btn { background: var(--accent-purple); color: white; border: none; padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; box-shadow: 0 4px 20px var(--accent-purple-glow); }
         .upgrade-action-btn:disabled { background: #2a2a3d; color: var(--text-muted); box-shadow: none; cursor: not-allowed; }
@@ -156,6 +160,30 @@
         .inv-card.stars-slot { background: rgba(255, 193, 7, 0.1); border-color: rgba(255, 193, 7, 0.3); }
         .inv-card.stars-slot img { filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.5)); }
         .inv-card.stars-slot .inv-price { background: rgba(255, 193, 7, 0.2); color: white; }
+
+        /* --- КРАФТ --- */
+        .craft-wrapper { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
+        .craft-slots {
+            display: flex; gap: 15px; margin-bottom: 20px;
+        }
+        .craft-slot {
+            width: 80px; height: 80px; border-radius: 16px;
+            background: var(--card-bg); border: 2px dashed var(--card-border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; position: relative;
+        }
+        .craft-slot.filled { border-style: solid; border-color: var(--accent-purple); }
+        .craft-slot img { width: 50px; height: 50px; object-fit: contain; }
+        
+        .craft-plus { font-size: 24px; color: var(--text-muted); display: flex; align-items: center; }
+        
+        .craft-action-btn {
+            background: linear-gradient(90deg, #7b61ff, #a855f7); color: white;
+            border: none; padding: 16px; border-radius: 16px; font-size: 18px; font-weight: 800;
+            width: 100%; cursor: pointer; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5);
+            margin-bottom: 20px; transition: 0.2s;
+        }
+        .craft-action-btn:disabled { background: #2a2a3d; color: var(--text-muted); box-shadow: none; cursor: not-allowed; }
 
         /* --- ПРОФИЛЬ --- */
         .profile-card { background: var(--card-bg); border-radius: 24px; padding: 25px 20px; margin: 20px 0; text-align: center; border: 1px solid var(--card-border); }
@@ -244,6 +272,26 @@
             padding: 14px 20px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer;
         }
 
+        /* --- МОДАЛКА ВЫБОРА ЦЕЛИ --- */
+        .target-modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+            z-index: 400; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+        }
+        .target-modal.active { display: flex; animation: fadeIn 0.2s ease; }
+        .target-card { background: #1c1c28; border-radius: 24px; padding: 20px; width: 100%; max-width: 340px; border: 1px solid var(--card-border); max-height: 80vh; overflow-y: auto; }
+        .target-card-title { font-size: 22px; font-weight: 800; margin-bottom: 15px; }
+        .target-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .target-item {
+            background: var(--card-bg); border-radius: 12px; padding: 10px;
+            display: flex; flex-direction: column; align-items: center; border: 1px solid var(--card-border);
+            cursor: pointer;
+        }
+        .target-item img { width: 40px; height: 40px; object-fit: contain; margin-bottom: 5px; }
+        .target-item .name { font-size: 11px; font-weight: 700; text-align: center; }
+        .target-item .price { font-size: 12px; color: var(--accent-yellow); font-weight: 700; }
+        .target-item.selected { border-color: var(--accent-purple); box-shadow: 0 0 10px var(--accent-purple-glow); }
+
         /* --- РЕЗУЛЬТАТ АПГРЕЙДА --- */
         .result-modal-overlay {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -323,6 +371,13 @@
                 <img class="decor-icon rocket" src="https://cdn.iconscout.com/icon/free/png-512/free-rocket-launch-icon-svg-download-png-3014373.png?f=webp&w=256" alt="upgrade">
             </div>
             
+            <!-- Крафт -->
+            <div class="game-card-big" onclick="switchTab('craft', document.querySelector('.nav-item[data-tab=menu]'))">
+                <h3>Крафт</h3>
+                <p>Создай новый подарок из 3-х старых</p>
+                <img class="decor-icon" style="filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));" src="https://cdn.iconscout.com/icon/free/png-512/free-craft-icon-svg-download-png-3014374.png?f=webp&w=256" alt="craft">
+            </div>
+            
             <!-- Сапер -->
             <div class="game-card-big" onclick="openGame('mines')">
                 <h3>Сапер</h3>
@@ -381,7 +436,7 @@
                     </div>
                 </div>
                 <div class="upgrade-arrow-right">→</div>
-                <div class="upgrade-bet-box">
+                <div class="upgrade-bet-box" onclick="openTargetModal()">
                     <div class="upgrade-bet-label">Получу</div>
                     <div class="upgrade-bet-content">
                         <img id="target-icon-img" src="https://www.emojiall.com/images/60/telegram/1f49d.gif" alt="target">
@@ -391,6 +446,10 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="upgrade-target-selector">
+                <button class="upgrade-target-btn" onclick="openTargetModal()">Изменить цель</button>
             </div>
 
             <div class="upgrade-mults">
@@ -408,7 +467,28 @@
         </div>
     </div>
 
-    <!-- ЭКРАН 3: ПРОФИЛЬ -->
+    <!-- ЭКРАН 3: КРАФТ -->
+    <div id="screen-craft" class="screen">
+        <h2 style="margin: 15px 0; font-weight:900;">Крафт</h2>
+        <div class="craft-wrapper">
+            <p style="text-align:center; margin-bottom:20px; color:var(--text-muted);">Выберите 3 любых подарка из инвентаря, чтобы создать новый</p>
+            
+            <div class="craft-slots">
+                <div class="craft-slot" id="craft-slot-0"></div>
+                <div class="craft-plus">+</div>
+                <div class="craft-slot" id="craft-slot-1"></div>
+                <div class="craft-plus">+</div>
+                <div class="craft-slot" id="craft-slot-2"></div>
+            </div>
+
+            <button class="craft-action-btn" id="craft-btn" onclick="doCraft()" disabled>Скрафтить</button>
+
+            <div class="inventory-title" style="width:100%;">Выберите предметы</div>
+            <div class="inventory-grid" id="craft-inventory"></div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 4: ПРОФИЛЬ -->
     <div id="screen-profile" class="screen">
         <div class="profile-card">
             <div class="avatar-big" id="user-avatar">
@@ -467,15 +547,21 @@
                 <button class="stars-quick-btn" onclick="clearStars()">Сброс</button>
             </div>
 
-            <div style="font-weight:700; margin-bottom:10px;">Мои предметы · <span id="inv-count">0</span></div>
-            <div style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">
-                В инвентаре пусто, можно поставить звезды
-            </div>
-
             <div class="stars-modal-actions">
                 <div class="stars-text">Отметьте до 6 подарков и/или добавьте звёзды</div>
                 <button class="stars-done-btn" onclick="confirmStarsBet()">Готово</button>
             </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ВЫБОРА ЦЕЛИ -->
+    <div class="target-modal" id="target-modal">
+        <div class="target-card">
+            <div class="target-card-title">Выберите цель</div>
+            <div class="target-list" id="target-list">
+                <!-- Заполняется в JS -->
+            </div>
+            <button class="stars-done-btn" style="width:100%; margin-top:15px;" onclick="closeTargetModal()">Закрыть</button>
         </div>
     </div>
 
@@ -549,6 +635,11 @@
         // --- ВАЖНО: ВПИШИТЕ СВОЙ TELEGRAM ID СЮДА ---
         const ADMIN_ID = 123456789; 
 
+        // --- ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ---
+        let userAccountId = null;
+        let balance = 0;
+        let myInventory = [];
+
         // --- СНЕГ ---
         let snowEnabled = true;
         const snowContainer = document.getElementById('snow-container');
@@ -569,15 +660,17 @@
             snowContainer.style.display = snowEnabled ? 'block' : 'none';
         }
 
-        // --- TELEGRAM ---
+        // --- ИНИЦИАЛИЗАЦИЯ И ЗАГРУЗКА ДАННЫХ ---
         const tg = window.Telegram.WebApp;
         tg.expand();
         tg.headerColor = '#0b0b12';
         tg.backgroundColor = '#0b0b12';
 
-        function loadProfile() {
+        function initApp() {
             if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
                 const user = tg.initDataUnsafe.user;
+                userAccountId = user.id;
+                
                 document.getElementById('user-name').textContent = `${user.first_name} ${user.last_name || ''}`.trim();
                 document.getElementById('user-tag').textContent = `@${user.username || 'user'}`;
                 if (user.photo_url) {
@@ -588,22 +681,54 @@
                 if (user.id == ADMIN_ID) {
                     document.getElementById('admin-btn').classList.add('active');
                 }
+            } else {
+                userAccountId = 'guest'; // Для теста в браузере
+                document.getElementById('user-name').textContent = "Гость";
+                document.getElementById('user-tag').textContent = "@guest";
             }
+
+            // Загружаем данные именно для этого пользователя
+            loadUserData();
+            updateUI();
         }
 
-        // --- БАЛАНС ---
-        let balance = parseInt(localStorage.getItem('m_balance')) || 0;
-        function saveData() { localStorage.setItem('m_balance', balance); updateUI(); }
+        function loadUserData() {
+            const savedBalance = localStorage.getItem(`m_balance_${userAccountId}`);
+            balance = savedBalance ? parseInt(savedBalance) : 0;
+
+            const savedInv = localStorage.getItem(`m_inventory_${userAccountId}`);
+            myInventory = savedInv ? JSON.parse(savedInv) : [];
+
+            renderInventory();
+            renderProfileGifts();
+            renderCraftInventory();
+        }
+
+        function saveUserData() {
+            localStorage.setItem(`m_balance_${userAccountId}`, balance);
+            localStorage.setItem(`m_inventory_${userAccountId}`, JSON.stringify(myInventory));
+        }
+
         function updateUI() {
             document.getElementById('user-balance').textContent = balance;
             document.getElementById('profile-balance').textContent = balance;
             document.getElementById('modal-balance-text').textContent = balance;
         }
+
         function changeBalance(amount) {
             if (amount < 0 && balance < Math.abs(amount)) return false;
             balance += amount;
-            saveData();
+            updateUI();
+            saveUserData();
             return true;
+        }
+
+        function saveInventory() {
+            renderInventory();
+            renderProfileGifts(); 
+            renderCraftInventory();
+            saveUserData();
+            document.getElementById('inv-count').textContent = myInventory.length;
         }
 
         function switchTab(tabId, navElement) {
@@ -616,41 +741,31 @@
             }
         }
 
-        // --- БАЗА ПОДАРКОВ (ДОБАВЛЕНЫ НОВЫЕ) ---
+        // --- БАЗА ПОДАРКОВ ---
         const GIFT_TYPES = [
             { id: 'heart', name: 'Сердце', value: 15, img: 'https://www.emojiall.com/images/60/telegram/1f49d.gif' },
             { id: 'cake', name: 'Торт', value: 25, img: 'https://www.emojiall.com/images/60/telegram/1f382.gif' },
             { id: 'bouquet', name: 'Букет', value: 50, img: 'https://www.emojiall.com/images/60/telegram/1f490.gif' },
             { id: 'rocket', name: 'Ракета', value: 75, img: 'https://www.emojiall.com/images/60/telegram/1f680.gif' },
-            
-            // НОВЫЕ ПОДАРКИ
             { id: 'freshsocks', name: 'Fresh Socks', value: 100, img: 'https://tiger-stars.com/img/collections/freshsocks-256.webp' },
             { id: 'icecream', name: 'Мороженое', value: 100, img: 'https://tiger-stars.com/img/collections/icecream-256.webp' },
             { id: 'diamond', name: 'Алмаз', value: 100, img: 'https://www.emojiall.com/images/60/telegram/1f48e.gif' },
             { id: 'trophy', name: 'Кубок', value: 100, img: 'https://www.emojiall.com/images/240/telegram/1f3c6.gif' },
-            
             { id: 'snoopcigar', name: 'Snoop Cigar', value: 200, img: 'https://tiger-stars.com/img/collections/snoopcigar-256.webp' },
             { id: 'champagne', name: 'Шампанское', value: 200, img: 'https://www.emojiall.com/images/60/telegram/1f37e.gif' },
-            
             { id: 'lunarsnake', name: 'Lunar Snake', value: 250, img: 'https://tiger-stars.com/img/collections/lunarsnake-256.webp' },
-            
-            { id: 'astralshard', name: 'Astral Shard', value: 500, img: 'https://tiger-stars.com/img/collections/astralshard-256.webp' }
+            { id: 'astralshard', name: 'Astral Shard', value: 500, img: 'https://tiger-stars.com/img/collections/astralshard-256.webp' },
+            { id: 'rarebird', name: 'RareBird', value: 5000, img: 'https://tiger-stars.com/img/collections/rarebird-256.webp' },
+            { id: 'westsidesign', name: 'Westside Sign', value: 10000, img: 'https://tiger-stars.com/img/collections/westsidesign-256.webp' },
+            { id: 'lootbag', name: 'LootBag', value: 2500, img: 'https://tiger-stars.com/img/collections/lootbag-256.webp' },
+            { id: 'plushpepe', name: 'PlushPepe', value: 25000, img: 'https://tiger-stars.com/img/collections/plushpepe-256.webp' }
         ];
 
-        let myInventory = JSON.parse(localStorage.getItem('m_inventory')) || [];
-        
-        function saveInventory() {
-            localStorage.setItem('m_inventory', JSON.stringify(myInventory));
-            renderInventory();
-            renderProfileGifts(); 
-            document.getElementById('inv-count').textContent = myInventory.length;
-        }
-
+        // --- ИНВЕНТАРЬ ---
         function renderInventory() {
             const container = document.getElementById('inventory');
             container.innerHTML = '';
             
-            // 1. Добавляем слот для ставки звездами (всегда первый)
             const starsSlot = document.createElement('div');
             starsSlot.className = 'inv-card stars-slot';
             starsSlot.innerHTML = `
@@ -660,10 +775,12 @@
             starsSlot.onclick = () => openStarsModal();
             container.appendChild(starsSlot);
 
-            // 2. Добавляем подарки
             myInventory.forEach((item, index) => {
                 const el = document.createElement('div');
                 el.className = 'inv-card';
+                if (selectedSourceItem && selectedSourceItem.invId === item.invId) {
+                    el.classList.add('selected');
+                }
                 el.innerHTML = `
                     <img src="${item.img}" alt="${item.name}">
                     <div class="inv-price">⭐ <span>${item.value}</span></div>
@@ -747,7 +864,7 @@
                 return;
             }
 
-            selectedSourceItem = { id: 'stars_bet', name: 'Звезды', value: num, img: 'https://www.emojiall.com/images/240/telegram/2b50.gif' };
+            selectedSourceItem = { id: 'stars_bet', name: 'Звезды', value: num, img: 'https://www.emojiall.com/images/240/telegram/2b50.gif', invId: 'stars' };
             selectedSourceIndex = -1; 
             
             document.getElementById('bet-icon-img').src = selectedSourceItem.img;
@@ -761,14 +878,43 @@
             closeStarsModal();
         }
 
+        // --- МОДАЛКА ВЫБОРА ЦЕЛИ ---
+        let customTargetGift = null;
+
+        function openTargetModal() {
+            const list = document.getElementById('target-list');
+            list.innerHTML = '';
+
+            GIFT_TYPES.forEach(gift => {
+                const el = document.createElement('div');
+                el.className = 'target-item';
+                if (customTargetGift && customTargetGift.id === gift.id) el.classList.add('selected');
+                el.innerHTML = `
+                    <img src="${gift.img}" alt="${gift.name}">
+                    <div class="name">${gift.name}</div>
+                    <div class="price">⭐ ${gift.value}</div>
+                `;
+                el.onclick = () => {
+                    customTargetGift = gift;
+                    updateUpgradeState();
+                    closeTargetModal();
+                };
+                list.appendChild(el);
+            });
+
+            document.getElementById('target-modal').classList.add('active');
+        }
+
+        function closeTargetModal() {
+            document.getElementById('target-modal').classList.remove('active');
+        }
+
         // --- АПГРЕЙД ---
         let selectedSourceItem = null;
         let selectedSourceIndex = -1;
         let currentTargetMult = 0;
         let isUpgrading = false;
         let lastWonItem = null; 
-        
-        // Флаг для защиты от двойных нажатий
         let isActionTaken = false;
 
         function selectSourceItem(item, el, index) {
@@ -811,15 +957,23 @@
                 return;
             }
 
-            const targetValue = selectedSourceItem.value * currentTargetMult;
-            const sortedGifts = [...GIFT_TYPES].sort((a, b) => a.value - b.value);
-            
-            let targetGift = sortedGifts.find(g => g.value >= targetValue);
-            if (!targetGift) targetGift = sortedGifts[sortedGifts.length - 1];
+            let targetValue = selectedSourceItem.value * currentTargetMult;
+            let targetGift;
 
-            let chance = Math.round((selectedSourceItem.value / targetGift.value) * 100);
-            if (chance > 95) chance = 95; 
-            if (chance < 1) chance = 1;
+            if (customTargetGift) {
+                targetGift = customTargetGift;
+                targetValue = customTargetGift.value; // Если цель выбрана вручную, шанс считаем от её цены
+            } else {
+                const sortedGifts = [...GIFT_TYPES].sort((a, b) => a.value - b.value);
+                targetGift = sortedGifts.find(g => g.value >= targetValue);
+                if (!targetGift) targetGift = sortedGifts[sortedGifts.length - 1];
+            }
+
+            let baseChance = (selectedSourceItem.value / targetGift.value) * 100;
+            let chance = Math.round(baseChance + 10);
+            
+            if (chance > 90) chance = 90;
+            if (chance < 5) chance = 5;
 
             chanceText.textContent = chance + '%';
             multText.textContent = 'x' + currentTargetMult;
@@ -872,29 +1026,31 @@
 
                 if (isWinZone) {
                     let targetValue = selectedSourceItem.value * currentTargetMult;
-                    const sortedGifts = [...GIFT_TYPES].sort((a, b) => a.value - b.value);
-                    let targetGift = sortedGifts.find(g => g.value >= targetValue);
-                    if (!targetGift) targetGift = sortedGifts[sortedGifts.length - 1];
+                    let targetGift;
+                    
+                    if (customTargetGift) {
+                        targetGift = customTargetGift;
+                    } else {
+                        const sortedGifts = [...GIFT_TYPES].sort((a, b) => a.value - b.value);
+                        targetGift = sortedGifts.find(g => g.value >= targetValue);
+                        if (!targetGift) targetGift = sortedGifts[sortedGifts.length - 1];
+                    }
 
                     lastWonItem = targetGift; 
                     
-                    // Если ставили подарок - удаляем его
                     if (selectedSourceIndex !== -1) {
                         myInventory.splice(selectedSourceIndex, 1);
                         saveInventory();
                     } else {
-                        // Если ставили звезды - списываем их
                         changeBalance(-selectedSourceItem.value);
                     }
 
                     showResultModal(true, targetGift);
                 } else {
-                    // Если ставили подарок - удаляем его
                     if (selectedSourceIndex !== -1) {
                         myInventory.splice(selectedSourceIndex, 1);
                         saveInventory();
                     } else {
-                        // Если ставили звезды - списываем их
                         changeBalance(-selectedSourceItem.value);
                     }
                     showResultModal(false, selectedSourceItem);
@@ -929,13 +1085,12 @@
                 btnSell.style.display = 'none';
             }
 
-            isActionTaken = false; // Сбрасываем флаг перед показом
+            isActionTaken = false; 
             modal.classList.add('active');
         }
 
-        // --- ИСПРАВЛЕННЫЕ КНОПКИ РЕЗУЛЬТАТА С ЗАЩИТОЙ ---
         function sellResult() {
-            if (isActionTaken || !lastWonItem) return; // Защита от двойного клика
+            if (isActionTaken || !lastWonItem) return;
             isActionTaken = true;
 
             changeBalance(lastWonItem.value);
@@ -946,7 +1101,7 @@
         }
 
         function upgradeResult() {
-            if (isActionTaken || !lastWonItem) return; // Защита от двойного клика
+            if (isActionTaken || !lastWonItem) return;
             isActionTaken = true;
 
             myInventory.push({ ...lastWonItem, invId: Date.now() });
@@ -958,7 +1113,6 @@
         }
 
         function closeResultModal() {
-            // Если игрок закрыл окно, но выиграл, подарок все равно добавляется (по ТЗ)
             if (lastWonItem && !isActionTaken) {
                 myInventory.push({ ...lastWonItem, invId: Date.now() });
                 saveInventory();
@@ -977,6 +1131,7 @@
             selectedSourceItem = null;
             selectedSourceIndex = -1;
             currentTargetMult = 0;
+            customTargetGift = null; // Сбрасываем кастомную цель
             
             document.querySelectorAll('.inv-card').forEach(i => i.classList.remove('selected'));
             document.querySelectorAll('.upgrade-mult-btn').forEach(b => b.classList.remove('active'));
@@ -992,6 +1147,122 @@
             document.getElementById('upgrade-center-icon').innerHTML = `<img src="https://www.emojiall.com/images/240/telegram/2b50.gif" alt="star">`;
 
             updateUpgradeState();
+        }
+
+        // --- КРАФТ (НОВАЯ ЛОГИКА) ---
+        let craftSelected = []; 
+
+        function renderCraftInventory() {
+            const container = document.getElementById('craft-inventory');
+            container.innerHTML = '';
+
+            if(myInventory.length === 0) {
+                container.innerHTML = '<div class="inv-empty">Инвентарь пуст</div>';
+                return;
+            }
+
+            myInventory.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'inv-card';
+                if(craftSelected.includes(index)) el.classList.add('selected');
+                
+                el.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="inv-price">⭐ <span>${item.value}</span></div>
+                `;
+                el.onclick = () => toggleCraftSelection(index, el);
+                container.appendChild(el);
+            });
+        }
+
+        function toggleCraftSelection(index, el) {
+            const pos = craftSelected.indexOf(index);
+            
+            if (pos !== -1) {
+                craftSelected.splice(pos, 1);
+                el.classList.remove('selected');
+            } else {
+                if (craftSelected.length < 3) {
+                    craftSelected.push(index);
+                    el.classList.add('selected');
+                } else {
+                    tg.showAlert('Можно выбрать максимум 3 предмета!');
+                }
+            }
+
+            updateCraftSlots();
+        }
+
+        function updateCraftSlots() {
+            for (let i = 0; i < 3; i++) {
+                const slot = document.getElementById(`craft-slot-${i}`);
+                slot.innerHTML = '';
+                slot.classList.remove('filled');
+            }
+
+            craftSelected.forEach((invIndex, slotIndex) => {
+                const item = myInventory[invIndex];
+                const slot = document.getElementById(`craft-slot-${slotIndex}`);
+                slot.innerHTML = `<img src="${item.img}" alt="${item.name}">`;
+                slot.classList.add('filled');
+            });
+
+            const btn = document.getElementById('craft-btn');
+            if (craftSelected.length === 3) {
+                btn.disabled = false;
+            } else {
+                btn.disabled = true;
+            }
+        }
+
+        function doCraft() {
+            if (craftSelected.length !== 3) return;
+
+            let totalValue = 0;
+            craftSelected.forEach(index => {
+                totalValue += myInventory[index].value;
+            });
+
+            // Удаляем выбранные предметы
+            const sortedIndices = [...craftSelected].sort((a, b) => b - a);
+            sortedIndices.forEach(index => {
+                myInventory.splice(index, 1);
+            });
+
+            let resultGift;
+            // 50% шанс на хороший (дороже), 50% на плохой (дешевле)
+            const isLucky = Math.random() < 0.5;
+
+            if (isLucky) {
+                // Ищем подарки дороже суммы
+                const betterGifts = GIFT_TYPES.filter(g => g.value > totalValue);
+                if (betterGifts.length > 0) {
+                    // Выбираем случайный из дорогих, но не самый топовый (чтобы баланс)
+                    resultGift = betterGifts[Math.floor(Math.random() * Math.min(betterGifts.length, 3))];
+                } else {
+                    // Если дороже нет (выбрали самые топовые), даем случайный
+                    resultGift = GIFT_TYPES[Math.floor(Math.random() * GIFT_TYPES.length)];
+                }
+            } else {
+                // Ищем подарки дешевле суммы
+                const worseGifts = GIFT_TYPES.filter(g => g.value < totalValue);
+                if (worseGifts.length > 0) {
+                    resultGift = worseGifts[Math.floor(Math.random() * worseGifts.length)];
+                } else {
+                    // Если дешевле нет, даем случайный
+                    resultGift = GIFT_TYPES[Math.floor(Math.random() * GIFT_TYPES.length)];
+                }
+            }
+
+            // Добавляем в инвентарь
+            myInventory.push({ ...resultGift, invId: Date.now() });
+            
+            craftSelected = [];
+            saveInventory(); 
+            updateCraftSlots(); 
+            
+            lastWonItem = resultGift;
+            showResultModal(true, resultGift);
         }
 
         // --- АДМИН ПАНЕЛЬ ---
@@ -1191,14 +1462,12 @@
             tg.sendData(JSON.stringify(data));
             tg.showAlert(`Заявка на вывод ${balance} ⭐ отправлена!`);
             balance = 0;
-            saveData();
+            updateUI();
+            saveUserData();
         }
 
         // Запуск
-        loadProfile();
-        renderInventory();
-        renderProfileGifts();
-        updateUI();
+        initApp();
         initWheel();
     </script>
 </body>
